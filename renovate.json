@@ -2,9 +2,10 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": [
     "The portfolio's shared configuration, extended by name: the Monday batch, the limits, the labels, the kotlin/kotlinx/sborka groups, `ci actions` and majors going to a human.",
-    "sborka's `automerge-harness` is extended second, so `github-actions` updates merge themselves on green. Its precondition holds, re-checked 2026-11-25: `check.yaml` is the only workflow and runs on every `pull_request` (`gates`, `jvm`, `web`)."
+    "sborka's `automerge-harness` is extended second, so `github-actions` updates merge themselves on green. Its precondition holds, re-checked 2026-11-25: `check.yaml` is the only workflow and runs on every `pull_request` (`gates`, `jvm`, `web`).",
+    "sborka's `automerge-own` is extended third (2026-12-03), so non-major bumps of the portfolio's own artefacts (`io.github.youndie.*`) merge themselves on green, the way the harness does. Both of its preconditions were checked on `main` that day: a pull request runs the build, and a merge to `main` deploys nothing by itself. A rule below the extends that names one of these artefacts still wins."
   ],
-  "extends": ["github>youndie/sborka", "github>youndie/sborka:automerge-harness"],
+  "extends": ["github>youndie/sborka", "github>youndie/sborka:automerge-harness", "github>youndie/sborka:automerge-own"],
   "packageRules": [
     {
       "description": "kompot moves as one thing across all three pins, because they are one version wearing three hats: the server compiles against it, the client's types and the corpus are both taken from its jars. A pull request that moves one of them is a repository that no longer agrees with itself. Matched by kompot's own group, `io.github.youndie.kompot` (since 0.38), and nothing wider: a pattern on `io.github.youndie` would pull sborka into this rule and label its bumps `kompot`.",
