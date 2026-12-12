@@ -44,22 +44,32 @@ object Badge {
         val suspicions = findings.count { it.severity == Severity.Suspicion }
         val undetermined = findings.count { it.severity == Severity.Undetermined }
         return when {
-            defects > 0 && suspicions > 0 -> "$defects ${plural(
-                defects,
-                "defect",
-            )}, $suspicions ${plural(suspicions, "suspicion")}"
+            defects > 0 && suspicions > 0 -> {
+                "$defects ${plural(
+                    defects,
+                    "defect",
+                )}, $suspicions ${plural(suspicions, "suspicion")}"
+            }
 
-            defects > 0 -> "$defects ${plural(defects, "defect")}"
+            defects > 0 -> {
+                "$defects ${plural(defects, "defect")}"
+            }
 
-            suspicions > 0 -> "$suspicions ${plural(suspicions, "suspicion")}"
+            suspicions > 0 -> {
+                "$suspicions ${plural(suspicions, "suspicion")}"
+            }
 
             // A check that could not run is not a check that passed. "clean" here would put a badge on
             // a library whose questions were never answered, which is the exact confusion the whole
             // tool exists to remove — and a badge is where it would be seen most and inspected least.
-            undetermined > 0 -> "$undetermined unchecked"
+            undetermined > 0 -> {
+                "$undetermined unchecked"
+            }
 
             // "clean" and not "0 defects": the second reads as a count that happens to be zero today.
-            else -> "clean"
+            else -> {
+                "clean"
+            }
         }
     }
 
