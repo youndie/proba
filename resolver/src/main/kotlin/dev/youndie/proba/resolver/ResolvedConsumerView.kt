@@ -14,15 +14,18 @@ class ResolvedConsumerView(
         buildSet {
             compileClasspath.forEach { artefact ->
                 if (!artefact.file.isFile) return@forEach
-                runCatching {
-                    JarFile(artefact.file).use { archive ->
-                        archive
-                            .entries()
-                            .asSequence()
-                            .filter { it.name.endsWith(".class") }
-                            .forEach { add(it.name.removeSuffix(".class").replace('/', '.')) }
+                // An archive that will not open adds no classes, and a class looked for in it is then
+                // reported missing — which is what a consumer compiling against it would meet too.
+                val _ =
+                    runCatching {
+                        JarFile(artefact.file).use { archive ->
+                            archive
+                                .entries()
+                                .asSequence()
+                                .filter { it.name.endsWith(".class") }
+                                .forEach { add(it.name.removeSuffix(".class").replace('/', '.')) }
+                        }
                     }
-                }
             }
         }
     }
