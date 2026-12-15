@@ -2,8 +2,9 @@ rootProject.name = "proba"
 
 pluginManagement {
     repositories {
-        gradlePluginPortal()
-        mavenCentral()
+        // First, and filtered: an error from any repository in front of it (Central answers GitHub
+        // runners 429) fails the plugin lookup as "was not found", with no status code, though the
+        // plugin is right here. See sborka's docs/migration.md.
         // The build conventions. Written out by hand, and it has to be: `pluginManagement` is
         // evaluated before any settings plugin is applied — including this one, which is fetched
         // through it. Filtered, like the repository below and for the same reason.
@@ -17,6 +18,8 @@ pluginManagement {
                 includeGroupByRegex("io\\.github\\.youndie.*")
             }
         }
+        gradlePluginPortal()
+        mavenCentral()
     }
 }
 
@@ -27,7 +30,7 @@ plugins {
     //
     // It also brings the check that this repository's `.editorconfig` is the one the rest of the
     // portfolio uses, which is the other half of pinning the formatter's version.
-    id("io.github.youndie.sborka.settings") version "0.5.0.140"
+    id("io.github.youndie.sborka.settings") version "0.5.0.142"
 }
 
 include(":reader")
