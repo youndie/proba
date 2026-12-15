@@ -7,11 +7,14 @@
     ],
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noEmit": true,
     "skipLibCheck": true,
+    "types": [
+      "node"
+    ],
     "resolveJsonModule": true,
     "allowJs": true,
     "incremental": true,
@@ -26,7 +29,8 @@
   "include": [
     "scripts",
     "src",
-    ".next/types/**/*.ts"
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

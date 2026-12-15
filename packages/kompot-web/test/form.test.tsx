@@ -180,7 +180,8 @@ describe("a form on screen", () => {
 
     it("closes the gap only when told to", () => {
       expect(field({ currencyPrefix: "$" }).wrapper.style.gap).toBe("4px");
-      expect(field({ currencyPrefix: "$", currencySpaced: false }).wrapper.style.gap).toBe("0");
+      // A browser reads a zero length back as "0px"; jsdom does too since its CSS rewrite (31.0).
+      expect(field({ currencyPrefix: "$", currencySpaced: false }).wrapper.style.gap).toBe("0px");
     });
   });
 
